@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PIP Board — theclaw</title>
+  <style>
+    body { margin:0; font-family: Inter, system-ui, -apple-system, sans-serif; background:#050a16; color:#f4f6ff; }
+    header { padding:20px 18px; border-bottom:1px solid rgba(255,255,255,0.1); background:rgba(3,7,18,0.8); position:sticky; top:0; backdrop-filter:blur(10px); }
+    h1 { margin:0; font-size:20px; }
+    .sub { margin-top:6px; color:#9ab1ff; font-size:13px; }
+    .wrap { padding:16px; max-width:1200px; margin:0 auto; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+    .pill { border:1px solid rgba(255,255,255,0.2); border-radius:999px; padding:6px 10px; font-size:12px; color:#c9d4ff; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+    .col { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:16px; }
+    .col h2 { margin:0; padding:10px 12px; border-bottom:1px solid rgba(255,255,255,0.1); font-size:14px; color:#9ab1ff; display:flex; justify-content:space-between; }
+    .cards { padding:12px; display:flex; flex-direction:column; gap:12px; }
+    .card { background:#090f24; border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:10px; }
+    .title { font-weight:700; font-size:13px; margin-bottom:6px; }
+    .meta { display:flex; gap:6px; flex-wrap:wrap; font-size:11px; color:#b6c3ff; }
+    .desc { font-size:12px; color:#cfd6ff; margin-top:6px; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Performance Improvement Plan Board</h1>
+    <div class="sub">Two-week sprint • Track commitments + evidence</div>
+  </header>
+  <div class="wrap">
+    <div class="row">
+      <span class="pill">Last updated: <b id="updated">…</b></span>
+      <span class="pill">Cards: <b id="count">…</b></span>
+      <span class="pill">Needs review: <b id="needs">…</b></span>
+      <button id="refresh">Refresh</button>
+      <span class="pill">Repo: <a id="repo" href="#" target="_blank" rel="noreferrer" style="color:#8bd2ff;">…</a></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+<script>
+const COLS = [
+  { id: 'inbox', name: 'Inbox' },
+  { id: 'ready', name: 'Ready' },
+  { id: 'in_progress', name: 'In Progress' },
+  { id: 'blocked', name: 'Blocked' },
+  { id: 'done', name: 'Done' }
+];
+let BOARD = null;
+function el(tag, attrs={}, children=[]) {
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k === 'html') n.innerHTML = v;
+    else n.setAttribute(k, v);
+  }
+  for (const c of children) n.appendChild(c);
+  return n;
+}
+function render(board) {
+  document.getElementById('updated').textContent = board.updatedAt || '—';
+  document.getElementById('count').textContent = (board.cards || []).length;
+  const needs = (board.cards || []).filter(c => c.approval?.status === 'needs').length;
+  document.getElementById('needs').textContent = needs;
+  const repoA = document.getElementById('repo');
+  repoA.href = board.repoUrl || '#';
+  repoA.textContent = board.repoUrl || 'repo';
+  const grid = document.getElementById('grid'); grid.innerHTML='';
+  for (const col of COLS) {
+    const cards = (board.cards || []).filter(c => c.status === col.id)
+      .sort((a,b)=>(a.rank ?? 999)-(b.rank ?? 999));
+    const colEl = el('div',{class:'col'},[
+      el('h2',{},[el('span',{text:col.name}), el('span',{text:cards.length})]),
+      el('div',{class:'cards'}, cards.map(c => el('div',{class:'card'},[
+        el('div',{class:'title',text:c.title}),
+        el('div',{class:'meta'},[
+          el('span',{text:`#${c.id}`}),
+          ...(c.tags||[]).map(t=>el('span',{text:t})),
+          c.approval?.status ? el('span',{text:`approval: ${c.approval.status}`}) : null
+        ].filter(Boolean)),
+        el('div',{class:'desc',text:c.description||''})
+      ])))
+    ]);
+    grid.appendChild(colEl);
+  }
+}
+async function load(){
+  const res = await fetch('./board.json',{cache:'no-store'});
+  const data = await res.json(); BOARD=data; render(data);
+}
+load(); document.getElementById('refresh').onclick=load;
+</script>
+</body>
+</html>

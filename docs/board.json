@@ -1,0 +1,60 @@
+{
+  "repoUrl": "https://github.com/jonathangrice84/theclaw-performance-plan",
+  "updatedAt": "2026-02-10T11:45:00Z",
+  "cards": [
+    {
+      "id": 1,
+      "title": "PIP Setup & Baseline",
+      "description": "Set up GitHub board, document SMART goals, align with Jonny.",
+      "status": "done",
+      "rank": 1,
+      "tags": ["setup"],
+      "approval": {"status": "approved"}
+    },
+    {
+      "id": 2,
+      "title": "Proactive status updates (twice daily)",
+      "description": "SMART Goal: Publish updates by 10:00 and 18:00 UK every day from 10 Feb to 24 Feb. Evidence: update log + automation hook.",
+      "status": "ready",
+      "rank": 2,
+      "tags": ["communication"],
+      "approval": {"status": "needs"}
+    },
+    {
+      "id": 3,
+      "title": "Promise tracking & deadline discipline",
+      "description": "SMART Goal: Log every commitment within 15 minutes and renegotiate at least 4 hours before due time if needed. Track via commitments checklist.",
+      "status": "ready",
+      "rank": 3,
+      "tags": ["delivery"],
+      "approval": {"status": "needs"}
+    },
+    {
+      "id": 4,
+      "title": "Inbox monitoring cadence",
+      "description": "SMART Goal: Hourly Gmail checks (08:00–22:00 UK) with draft responses within 30 minutes for 100% of messages during the period.",
+      "status": "ready",
+      "rank": 4,
+      "tags": ["communication"],
+      "approval": {"status": "needs"}
+    },
+    {
+      "id": 5,
+      "title": "Board hygiene & visibility",
+      "description": "SMART Goal: Update all boards within 30 minutes of progress; zero cards stale for >24h across ops, kids channel, and PIP boards.",
+      "status": "ready",
+      "rank": 5,
+      "tags": ["ops"],
+      "approval": {"status": "needs"}
+    },
+    {
+      "id": 6,
+      "title": "Research turnaround SLA",
+      "description": "SMART Goal: Deliver research findings or interim summary within 4 hours for every research task during the window, with evidence logged.",
+      "status": "ready",
+      "rank": 6,
+      "tags": ["research"],
+      "approval": {"status": "needs"}
+    }
+  ]
+}
